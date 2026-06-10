@@ -1,0 +1,28 @@
+package huochepiao;
+
+public class TicketController {
+    private TicketModel model;
+    private TicketView view;
+    
+    public TicketController(TicketModel model, TicketView view) {
+        this.model = model;
+        this.view = view;
+    }
+    public void run() {
+        view.showWelcome();
+        int ticketOfficeCount = view.getTicketOfficeCount();
+        TicketSellingThread[] threads = new TicketSellingThread[ticketOfficeCount];
+        for (int i = 0; i < ticketOfficeCount; i++) {
+            threads[i] = new TicketSellingThread(model, view, i + 1);
+            threads[i].start();
+        }
+        for (TicketSellingThread thread : threads) {
+            try {
+                thread.join();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        view.showFinalResult(model.getRemainingTickets());
+    }
+}
