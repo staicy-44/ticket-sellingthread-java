@@ -1,0 +1,9 @@
+package huochepiao;
+public class Main {
+    public static void main(String[] args) {
+        TicketModel model = new TicketModel(100); 
+        TicketView view = new TicketView();
+        TicketController controller = new TicketController(model, view);
+        controller.run();
+    }
+}
