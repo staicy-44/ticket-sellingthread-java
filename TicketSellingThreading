@@ -1,0 +1,27 @@
+package huochepiao;
+public class TicketSellingThread extends Thread {
+    private TicketModel model;
+    private TicketView view;
+    private int ticketOfficeId;
+    public TicketSellingThread(TicketModel model, TicketView view, int ticketOfficeId) {
+        this.model = model;
+        this.view = view;
+        this.ticketOfficeId = ticketOfficeId;
+    }
+    public void run() {
+        view.showTicketOfficeStatus(ticketOfficeId, model.getRemainingTickets());
+        while (model.getRemainingTickets() > 0) {
+            int ticketsToBuy = (int)(Math.random() * 5) + 1; // 随机购买1-5张票
+            boolean success = model.sellTickets(ticketsToBuy);
+            view.showSellResult(ticketOfficeId, ticketsToBuy, success);
+            if (model.getRemainingTickets() <= 0) {
+                break;
+            }
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+    }
+}
