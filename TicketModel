@@ -1,0 +1,51 @@
+package huochepiao;
+
+public class TicketModel {
+    private int totalTickets; // 总票数
+    private int remainingTickets; // 剩余票数
+    
+    public TicketModel(int totalTickets) {
+        this.totalTickets = totalTickets;
+        this.remainingTickets = totalTickets;
+    }
+    
+    /**
+     * 获取剩余票数
+     * @return 剩余票数
+     */
+    public synchronized int getRemainingTickets() {
+        return remainingTickets;
+    }
+    
+    /**
+     * 售票方法（同步方法，确保线程安全）
+     * @param tickets 要购买的票数
+     * @return 是否购买成功
+     */
+    public synchronized boolean sellTickets(int tickets) {
+        if (tickets <= 0) {
+            return false;
+        }
+        
+        if (remainingTickets >= tickets) {
+            // 模拟售票延迟，增加线程冲突的可能性
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            
+            remainingTickets -= tickets;
+            return true;
+        }
+        
+        return false;
+    }
+    
+    /**
+     * 重置票数（用于测试）
+     */
+    public void resetTickets() {
+        remainingTickets = totalTickets;
+    }
+}
